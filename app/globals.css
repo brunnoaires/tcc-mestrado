@@ -1,0 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Karla:wght@400;500;700&display=swap");
+
+:root {
+  --ink: #163a3e;
+  --mist: #f1f5f3;
+  --card: #ffffff;
+  --sage: #6e9b8b;
+  --line: #dce6e1;
+  --sub: #5c7570;
+  --emerg: #b23a2f;
+  --alta: #c07a1f;
+  --mod: #3e6b8c;
+  --baixa: #4e8a6a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: "Karla", "Segoe UI", sans-serif;
+}
+
+button { cursor: pointer; font-family: inherit; }
+input, textarea { font-family: inherit; }
+
+.container { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.cabecalho { background: var(--ink); color: #f4f8f6; padding: 20px 24px; }
+.cabecalho-titulo { font-family: "Fraunces", serif; font-size: 24px; font-weight: 600; }
+.cabecalho-sub { font-size: 13px; opacity: 0.75; margin-top: 4px; }
+
+.cartao {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.titulo-secao { font-family: "Fraunces", serif; font-size: 19px; font-weight: 600; margin: 0 0 8px; }
+.texto-sub { color: var(--sub); font-size: 14px; line-height: 1.6; }
+
+.botao-primario {
+  background: var(--ink); color: #fff; border: none;
+  padding: 12px 22px; border-radius: 10px; font-size: 15px; font-weight: 700;
+}
+.botao-primario:disabled { background: var(--line); cursor: default; }
+.botao-suave {
+  background: #fff; border: 1.5px solid var(--sage); color: var(--ink);
+  padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500;
+}
+.botao-suave.ativo { background: var(--sage); color: #fff; }
+
+.campo {
+  width: 100%; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--line); font-size: 15px; outline: none;
+}
+textarea.campo { line-height: 1.6; resize: vertical; }
+
+.bolha-linha { display: flex; margin-bottom: 10px; animation: fadeUp 0.25s ease; }
+.bolha {
+  max-width: 78%; padding: 10px 14px; font-size: 15px; line-height: 1.5;
+  background: var(--mist); color: var(--ink); border-radius: 14px 14px 14px 4px;
+}
+.bolha-linha.paciente { justify-content: flex-end; }
+.bolha-linha.paciente .bolha {
+  background: var(--ink); color: #f4f8f6; border-radius: 14px 14px 4px 14px;
+}
+
+.selo {
+  color: #fff; font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+
+.aviso {
+  border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; font-weight: 700; font-size: 14px;
+}
+.aviso.vermelho { background: #fbeae7; border: 1px solid var(--emerg); color: var(--emerg); }
+.aviso.ambar { background: #f7f2e4; border: 1px solid var(--alta); color: var(--alta); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
